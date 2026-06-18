@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國中社會科會考模擬測驗 (時事 × 歷史)</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --bg-color: #f5f7fa;
+            --card-bg: #ffffff;
+            --correct-color: #27ae60;
+            --wrong-color: #e74c3c;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .theme-block {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .theme-title {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-top: 0;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+
+        .scenario-box {
+            background-color: #eaf2f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: var(--secondary-color);
+        }
+
+        .question-block {
+            margin-bottom: 30px;
+            padding-top: 15px;
+            border-top: 1px dashed #eee;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-color);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: #e9ecef;
+            border-color: #ced4da;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.correct {
+            background-color: #d4edda;
+            border-color: var(--correct-color);
+            color: #155724;
+        }
+
+        .option-btn.wrong {
+            background-color: #f8d7da;
+            border-color: var(--wrong-color);
+            color: #721c24;
+        }
+
+        .explanation-box {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            color: #856404;
+        }
+
+        .explanation-box.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-badge {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>六號叔叔社會科期末素養模擬測驗-康軒五下</h1>
+    <p style="text-align: center; color: #666; margin-bottom: 30px;">請閱讀時事題幹後，點選您認為正確的選項，系統將即時顯示解答與詳解。</p>
+    
+    <div id="quiz-container"></div>
+</div>
+
+<script>
+const quizData = [
+    {
+        theme: "主題一：資源開發與原住民族傳統領域衝突",
+        scenario: "2025年底，東部某知名水泥礦場的採礦權即將到期。根據新修訂的《礦業法》，業者申請展延時，必須踐行「原住民族諮商同意權」。該礦場位於當地太魯閣族部落的傳統領域內，數十年前未經部落同意便開山挖礦，長期帶來粉塵與水土流失問題。部分部落青年發起抗爭，要求政府與財團正視原住民族的土地正義，並主張若未達成環境保育與利益共享的共識，應拒絕礦權展延。此事件引發社會對經濟發展與原民權益的熱烈討論。",
+        questions: [
+            {
+                text: "1. 題幹中部落青年抗爭的背景，與臺灣歷史上哪一事件的爆發原因最為相似？",
+                options: [
+                    "(A) 牡丹社事件，原住民因船難事件與外國勢力發生衝突",
+                    "(B) 霧社事件，總督府為奪取山林資源嚴重侵犯原住民生存空間",
+                    "(C) 西來庵事件，漢人宗教領袖號召民眾反抗總督府的苛政",
+                    "(D) 郭懷一事件，漢人因不滿荷蘭人徵收重稅而發起武裝抗爭"
+                ],
+                answer: 1,
+                explanation: "正確答案：(B)。日本統治時期，總督府為開採珍貴林木與樟腦，將原住民傳統領域收歸國有，嚴重壓迫原住民生存空間，最終引發大豹社、霧社等抗爭，與本題財團開發傳統領域引發衝突的機制完全吻合。"
+            },
+            {
+                text: "2. 現代財團進入山區開採礦石，與日本統治時期總督府入山開採樟腦，兩者在推動機制上的共同特徵為何？",
+                options: [
+                    "(A) 皆以維護山林生態多樣性為最高指導原則",
+                    "(B) 皆透過引進外籍勞工來解決深山開採的人力短缺",
+                    "(C) 皆是基於獲取龐大經濟利益而向山地擴張",
+                    "(D) 皆主動將開發所得的利潤與當地居民均分"
+                ],
+                answer: 2,
+                explanation: "正確答案：(C)。兩者背後的核心驅動力皆是為了龐大的經濟利益。歷史上的總督府並未與原住民利益共享，反而剝削其勞力與土地；現代也正是因為缺乏利益共享才引發抗爭。"
+            }
+        ]
+    },
+    {
+        theme: "主題二：基層行政組織與傳染病防治",
+        scenario: "2025年夏季，南臺灣受極端高溫與大雨影響，登革熱疫情迅速蔓延。為阻斷傳播鏈，市政府啟動「社區防疫動員」。衛生局人員在當地里長帶領，以及管區警察的陪同下，強制進入遭舉發有積水容器的民宅或空屋進行化學噴藥清消。若遇有民眾拒絕配合或大門深鎖，警方得依法會同鎖匠開鎖進入。市府強調，防疫視同作戰，基層里鄰系統與警力的配合，是防堵傳染病擴散的最前線。",
+        questions: [
+            {
+                text: "1. 題幹中「里長帶領、警察陪同」進入民宅防疫的運作模式，最能呼應日本統治時期的哪一項制度？",
+                options: [
+                    "(A) 總督府透過公學校推廣現代衛生觀念",
+                    "(B) 總督府利用「保甲制度」配合警察執行公共衛生任務",
+                    "(C) 總督府設立公醫制度，由醫生負責基層戶口查察",
+                    "(D) 總督府推動皇民化運動，強制民眾改變生活習慣"
+                ],
+                answer: 1,
+                explanation: "正確答案：(B)。日本統治時期，總督府利用傳統的保甲制度，讓保正、甲長（相當於村里鄰長）受警察指揮，負責宣達政令、預防傳染病及維持治安，與時事中里長配合警察防疫的機制如出一轍。"
+            },
+            {
+                text: "2. 關於上述機制的歷史演進，下列敘述何者正確？",
+                options: [
+                    "(A) 此種由警察主導基層行政的現象，在清帝國統治時期已發展成熟",
+                    "(B) 日本統治時期的警察被稱為「大人」，其職權不僅限於治安，還包含防疫與戶政",
+                    "(C) 現代里長屬於由上級政府直接指派的官員，與日本時期的保正產生方式相同",
+                    "(D) 這種強制性的防疫措施，主要是為了解決當時盛行的鼠疫與霍亂，登革熱直到現代才出現"
+                ],
+                answer: 1,
+                explanation: "正確答案：(B)。日本統治時期的警察被稱為「大人」，職權極大，涵蓋治安、戶口、衛生（防疫）等，被稱為「警察政治」。另外，登革熱在日本統治時期即有防治紀錄，並非現代才有。"
+            }
+        ]
+    },
+    {
+        theme: "主題三：水利建設與水資源分配機制",
+        scenario: "2026年春季，受聖嬰現象退移影響，臺灣迎來嚴重的春季旱災。南部曾文水庫蓄水率跌破 15%，面臨枯水危機。經濟部水利署緊急宣布，嘉南平原今年第一期水稻實施「全面停灌休耕」，並發放農民休耕補償金；同時針對其他雜糧作物啟動「分區輪流灌溉」機制。政府表示，受限於極端氣候，必須將有限的水源優先調度給民生與半導體工業使用，以確保國家經濟命脈不斷鏈。",
+        questions: [
+            {
+                text: "1. 題幹中提到的「分區輪流灌溉」機制，其歷史源頭可追溯至日本統治時期哪一項重大水利建設的配套措施？",
+                options: [
+                    "(A) 曹公圳的開鑿",
+                    "(B) 瑠公圳的修復",
+                    "(C) 嘉南大圳的完工",
+                    "(D) 石門水庫的興建"
+                ],
+                answer: 2,
+                explanation: "正確答案：(C)。八田與一興建嘉南大圳後，因水量仍不足以供應整個嘉南平原，故設計了「三年輪作給水法」，依水稻、甘蔗、雜糧的需水量輪流供水，是現代輪流灌溉機制的歷史原型。"
+            },
+            {
+                text: "2. 比較日本統治時期的「三年輪作給水法」與現代的「停灌休耕」，兩者在面臨水資源匱乏時，優先保障的產業對象有何變遷？",
+                options: [
+                    "(A) 兩者皆優先保障高科技工業用水",
+                    "(B) 日本統治時期優先保障稻米與甘蔗等農業外銷，現代則更重視民生與工業",
+                    "(C) 日本統治時期優先調度給民生飲用，現代則完全放任市場自由交易水權",
+                    "(D) 兩者皆強制要求所有農田同時休耕以涵養地下水"
+                ],
+                answer: 1,
+                explanation: "正確答案：(B)。日本統治時期建嘉南大圳是為了發展「工業日本，農業臺灣」，確保稻米與蔗糖產量；而現代面對極端氣候，政府政策往往優先保障產值較高的工業（如半導體）與民生用水，農業則成為被要求休耕的對象。"
+            }
+        ]
+    },
+    {
+        theme: "主題四：企業壟斷與農產品產銷剝削",
+        scenario: "2025年冬末，中南部高麗菜因氣候穩定而大豐收，卻引發「菜土菜金」的產銷失衡危機。當地數家大型農產品運銷商與連鎖超市聯合壟斷收購管道，以「賣相不佳」為由，單方面將收購價壓低至每公斤不到 5 元，遠低於農民的種植成本。許多農民看著滿園青菜，感嘆採收連工資都不夠付，只能含淚讓菜爛在田裡。農運團體前往農委會抗議，痛批現行產銷制度讓中盤商擁有絕對定價權，基層農民淪為被剝削的最底層。",
+        questions: [
+            {
+                text: "1. 題幹中農民面臨「收購價單方面由大型企業決定」的困境，最適合用臺灣歷史上的哪一句諺語來形容此種剝削機制？",
+                options: [
+                    "(A) 唐山過臺灣，心肝結歸丸",
+                    "(B) 第一憨，種甘蔗乎會社磅",
+                    "(C) 一個保正，卡大過三個王爺",
+                    "(D) 仙拚仙，拚死猴齊天"
+                ],
+                answer: 1,
+                explanation: "正確答案：(B)。日本統治時期推行新式製糖業，規定蔗農只能將甘蔗賣給指定糖廠（會社），且秤重與收購價全由會社單方面決定，蔗農飽受剝削。此諺語精準對應現代大型企業壟斷定價權的情境。"
+            },
+            {
+                text: "2. 若回到日本統治時期，面對類似題幹中這種農產品被會社壟斷與剝削的困境，當時的知識份子曾組織哪一個團體來替農民爭取權益？",
+                options: [
+                    "(A) 臺灣民眾黨",
+                    "(B) 臺灣文化協會",
+                    "(C) 臺灣農民組合",
+                    "(D) 臺灣地方自治聯盟"
+                ],
+                answer: 2,
+                explanation: "正確答案：(C)。「臺灣農民組合」是由簡吉等人成立的左傾團體，專門集結農民力量，對抗總督府與糖業會社的經濟剝削，是當時規模最大的社會運動團體。"
+            }
+        ]
+    },
+    {
+        theme: "主題五：現代時間制度與勞動休假權益",
+        scenario: "2026年初，因應全球「工作與生活平衡」的趨勢，臺灣勞工團體正式向勞動部提案，要求試辦「週休三日」並縮短法定工時。勞團指出，過勞已成為國民健康殺手，現代科技進步應讓人們享有更多休息時間。然而，工商團體強烈反對，認為隨意更改標準工時與休假制度，將導致生產線大亂與人力成本暴增。此爭議讓社會大眾重新省思：「按表操課」的工時制度究竟是促進了經濟發展，還是單方面服務了資方的利益？",
+        questions: [
+            {
+                text: "1. 現代社會這種強調「標準工時」與「星期休假」的觀念，是在臺灣歷史上的哪一個時期才開始被強制建立的？",
+                options: [
+                    "(A) 荷治時期，配合東印度公司的貿易船期",
+                    "(B) 清帝國時期，隨著開港通商引入西方制度",
+                    "(C) 日本統治時期，總督府為配合現代化管理與工業生產而引入",
+                    "(D) 中華民國時期，隨著經濟起飛與勞動基準法頒布才確立"
+                ],
+                answer: 2,
+                explanation: "正確答案：(C)。日本統治時期，總督府正式引進「標準時間」與「星期制」，規定星期日放假，並透過學校與機關強制要求人民守時，徹底改變了臺灣傳統依農曆作息的習慣。"
+            },
+            {
+                text: "2. 題幹中勞團與資方對於「工時制度」的爭執，反映了從傳統農業社會轉型為現代工業社會的哪一種變遷？",
+                options: [
+                    "(A) 從「依節氣與日照作息」轉變為「依鐘錶與打卡規範」",
+                    "(B) 從「男主外女主內」轉變為「性別平權與雙薪家庭」",
+                    "(C) 從「大家族共居」轉變為「核心家庭獨立生活」",
+                    "(D) 從「自給自足的莊園經濟」轉變為「全球化的自由貿易」"
+                ],
+                answer: 0,
+                explanation: "正確答案：(A)。傳統農業社會以自然節氣與日出日落為作息標準；現代工業社會為配合生產線與機械運作，必須依賴時鐘與標準時間進行精確管理。資方擔憂生產線大亂，正是基於現代鐘錶時間管理的工業邏輯。"
+            }
+        ]
+    }
+];
+
+const container = document.getElementById('quiz-container');
+
+quizData.forEach((block, blockIndex) => {
+    const themeBlock = document.createElement('div');
+    themeBlock.className = 'theme-block';
+    
+    // Theme & Scenario
+    themeBlock.innerHTML = `
+        <h2 class="theme-title">${block.theme}</h2>
+        <div class="scenario-box"><strong>【時事題幹】</strong><br>${block.scenario}</div>
+    `;
+
+    // Questions
+    block.questions.forEach((q, qIndex) => {
+        const qBlock = document.createElement('div');
+        qBlock.className = 'question-block';
+        
+        const qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.innerText = q.text;
+        qBlock.appendChild(qText);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+
+        const explanationBox = document.createElement('div');
+        explanationBox.className = 'explanation-box';
+
+        q.options.forEach((optText, optIndex) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = optText;
+            
+            btn.onclick = () => {
+                // Disable all buttons in this question
+                const allBtns = optionsDiv.querySelectorAll('.option-btn');
+                allBtns.forEach(b => b.disabled = true);
+
+                // Check answer
+                if (optIndex === q.answer) {
+                    btn.classList.add('correct');
+                    explanationBox.innerHTML = `<div class="result-badge" style="color:var(--correct-color)">✅ 答對了！</div>${q.explanation}`;
+                } else {
+                    btn.classList.add('wrong');
+                    allBtns[q.answer].classList.add('correct'); // Highlight correct answer
+                    explanationBox.innerHTML = `<div class="result-badge" style="color:var(--wrong-color)">❌ 答錯囉！</div>${q.explanation}`;
+                }
+                
+                explanationBox.classList.add('show');
+            };
+            
+            optionsDiv.appendChild(btn);
+        });
+
+        qBlock.appendChild(optionsDiv);
+        qBlock.appendChild(explanationBox);
+        themeBlock.appendChild(qBlock);
+    });
+
+    container.appendChild(themeBlock);
+});
+</script>
+</body>
+</html>
